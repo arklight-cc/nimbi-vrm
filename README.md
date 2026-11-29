@@ -1,4 +1,4 @@
-# nimbi-body-vrm
+# nimbi-vrm
 
 The VRM engine of nimbi's bodies: three.js and three-vrm (both MIT) draw a VRM model (0.x or 1.0) from the
 chest up, on a transparent background, and show the pose `nimbi-body` works out each frame:

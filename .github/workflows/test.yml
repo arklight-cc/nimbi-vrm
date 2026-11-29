@@ -33,7 +33,7 @@ jobs:
           fi
       - uses: actions/checkout@v4
         with:
-          path: nimbi-body-vrm
+          path: nimbi-vrm
       - uses: actions/checkout@v4
         with:
           repository: arklight-cc/nimbi-body
@@ -46,7 +46,7 @@ jobs:
           path: nimbi-kernel
       - uses: pnpm/action-setup@v4
         with:
-          package_json_file: nimbi-body-vrm/package.json
+          package_json_file: nimbi-vrm/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,10 +55,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
         working-directory: nimbi-body
       - run: pnpm install --frozen-lockfile
-        working-directory: nimbi-body-vrm
+        working-directory: nimbi-vrm
       - run: pnpm typecheck
-        working-directory: nimbi-body-vrm
+        working-directory: nimbi-vrm
       - run: pnpm test
-        working-directory: nimbi-body-vrm
+        working-directory: nimbi-vrm
       - run: pnpm build
-        working-directory: nimbi-body-vrm
+        working-directory: nimbi-vrm
