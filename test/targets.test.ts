@@ -9,6 +9,8 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
   gaze: { x: 0, y: 0 },
   head: { yaw: 0, pitch: 0, roll: 0 },
   body: { yaw: 0, pitch: 0, roll: 0 },
+  arms: { left: 0, right: 0 },
+  shoulders: 0,
   breath: 0,
   state: 'awake',
   listening: false,
@@ -25,6 +27,13 @@ describe('a pose as VRM values', () => {
     expect(deg(t.bones.neck!.x) + deg(t.bones.head!.x)).toBeCloseTo(20); // down is +x
     expect(deg(t.bones.neck!.y) + deg(t.bones.head!.y)).toBeCloseTo(10); // to her left is +y
     expect(deg(t.bones.neck!.z) + deg(t.bones.head!.z)).toBeCloseTo(-5); // tilt to her left is -z
+  });
+
+  it('arms raised towards the side by the pose; shoulders lifted', () => {
+    const t = vrmTargets(pose({ arms: { left: 1, right: 0.5 }, shoulders: 1 }));
+    expect(deg(t.bones.leftUpperArm!.z)).toBeCloseTo(-30);
+    expect(deg(t.bones.rightUpperArm!.z)).toBeCloseTo(50);
+    expect(deg(t.bones.leftShoulder!.z)).toBeCloseTo(8);
   });
 
   it('the body by spine and chest; breathing lifts the chest; arms rest down', () => {
