@@ -26,3 +26,13 @@ builds the page and serves it on http://127.0.0.1:7470 with the settings and mod
 
 and open `http://127.0.0.1:7470/#token=<a window token with observe>`. The page's console lists the model's
 expressions, for `feelings`. `?body=<file>` picks other settings.
+
+## License
+
+nimbi-vrm is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option)
+any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
+
+If you run a changed version for others to use over a network (a bot, a service), you must offer them its source
+(the license's section 13).
